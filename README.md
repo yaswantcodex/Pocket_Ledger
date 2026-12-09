@@ -27,3 +27,5 @@ different address or browser starts with empty data. Clearing site data removes 
 
 - Fonts load from Google Fonts and fall back to system fonts offline.
 - The "Export all as CSV" button only appears inside the Claude viewer.
+
+Built with plain HTML, CSS and JavaScript.
