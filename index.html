@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pocket Ledger</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Pocket Ledger</h1>
+    <nav class="months" aria-label="Choose month">
+      <button class="iconbtn" id="prevMonth" type="button" aria-label="Previous month">‹</button>
+      <strong id="monthLabel" aria-live="polite"></strong>
+      <button class="iconbtn" id="nextMonth" type="button" aria-label="Next month">›</button>
+      <button class="btn small" id="thisMonth" type="button" hidden>This month</button>
+    </nav>
+  </header>
+
+  <div class="banner" id="banner" role="status" hidden></div>
+
+  <main class="grid">
+    <section class="panel summary" aria-labelledby="sumLabel">
+      <p class="eyebrow" id="sumLabel"></p>
+      <p class="total" id="sumTotal">0</p>
+      <p class="delta" id="sumDelta"></p>
+
+      <div class="budget">
+        <div class="budget-head">
+          <label for="budgetInput">Monthly budget</label>
+          <div class="money small"><span class="cur" id="budgetCur">₹</span><input id="budgetInput" inputmode="decimal" autocomplete="off" placeholder="None set" aria-describedby="budgetText"></div>
+        </div>
+        <div class="meter" id="meter" role="progressbar" aria-label="Budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span id="meterFill"></span></div>
+        <p class="budget-text" id="budgetText"></p>
+      </div>
+
+      <dl class="stats">
+        <div><dt>Daily average</dt><dd id="statAvg">—</dd></div>
+        <div><dt>Entries</dt><dd id="statCount">0</dd></div>
+        <div><dt>Top category</dt><dd id="statTop">—</dd></div>
+      </dl>
+    </section>
+
+    <div class="side">
+      <section class="panel entry" aria-labelledby="formTitle">
+        <h2 id="formTitle">Add expense</h2>
+        <form id="entryForm" novalidate>
+          <label class="field"><span>Amount</span>
+            <span class="money"><span class="cur" id="formCur">₹</span><input id="fAmount" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="formMsg"></span>
+          </label>
+          <div class="two">
+            <label class="field"><span>Category</span><select class="input" id="fCat"></select></label>
+            <label class="field"><span>Date</span><input class="input" id="fDate" type="date"></label>
+          </div>
+          <label class="field"><span>Note</span><input class="input" id="fNote" type="text" maxlength="80" autocomplete="off" placeholder="What was it for?"></label>
+          <p class="form-msg" id="formMsg" role="alert"></p>
+          <div class="form-actions">
+            <button class="btn primary" id="saveBtn" type="submit">Add expense</button>
+            <button class="btn" id="cancelEdit" type="button" hidden>Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel prefs" aria-labelledby="prefTitle">
+        <h2 id="prefTitle">Preferences</h2>
+        <label class="field"><span>Currency</span><select class="input" id="currency"></select></label>
+        <button class="btn" id="exportBtn" type="button" hidden>Export all as CSV</button>
+        <p class="note" id="storeNote"></p>
+      </section>
+    </div>
+
+    <section class="panel charts" aria-label="Spending charts">
+      <h2>Where it went</h2>
+      <div class="cats" id="cats"></div>
+      <h2 class="second">Day by day</h2>
+      <div class="daily" id="daily"></div>
+      <p class="caption" id="dailyCaption"></p>
+    </section>
+
+    <section class="panel ledger" aria-label="Expenses">
+      <div class="ledger-head"><h2>Expenses</h2><span class="meta" id="ledgerMeta"></span></div>
+      <div class="filters">
+        <label class="vh" for="fq">Search notes</label>
+        <input class="input" id="fq" type="search" placeholder="Search notes" autocomplete="off">
+        <label class="vh" for="fFilter">Filter by category</label>
+        <select class="input" id="fFilter"></select>
+      </div>
+      <p class="sample-note" id="sampleNote" hidden>These are sample entries so you can see how the tracker works. They disappear as soon as you add your first expense.</p>
+      <div id="list"></div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" hidden><span id="toastText"></span></div>
+<script src="script.js"></script>
+</body>
+</html>
